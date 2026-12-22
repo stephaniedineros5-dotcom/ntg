@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release a Wish Lantern • Estelle 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #f8f5ff;
+      background: radial-gradient(circle at top left, #4c1d95 0%, #2e1065 38%, #1e1b4b 75%, #0f172a 100%);
+      padding: 36px 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lantern-card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      border-radius: 26px;
+      padding: 30px 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+      text-align: center;
+    }
+
+    .lantern-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #d8b4fe;
+      margin-bottom: 6px;
+    }
+
+    .lantern-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      color: #f5f3ff;
+      margin-bottom: 8px;
+    }
+
+    .lantern-sub {
+      font-size: 0.9rem;
+      color: #ddd6fe;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    .sky-stage {
+      position: relative;
+      height: 250px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #0b061a 0%, #1e1238 58%, #311a5c 100%);
+      border: 1px solid rgba(216, 180, 254, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(233,213,255,0.75), transparent),
+        radial-gradient(2px 2px at 52% 14%, rgba(255,240,189,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 34% 38%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 86% 42%, rgba(216,180,254,0.6), transparent);
+    }
+
+    .preview-lantern {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      animation: idleFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .wish-tag {
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 7, 30, 0.78);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      font-size: 0.76rem;
+      color: #f3e8ff;
+    }
+
+    .sky-status {
+      position: relative;
+      z-index: 3;
+      font-size: 0.84rem;
+      color: #e9d5ff;
+      min-height: 22px;
+    }
+
+    .launched-lantern {
+      position: absolute;
+      bottom: 12px;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: driftUp 5.4s ease-in forwards;
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(0) scale(0.95); opacity: 0; }
+      12% { opacity: 1; }
+      100% { transform: translateY(-270px) scale(0.58); opacity: 0; }
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .wish-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      background: rgba(139, 92, 246, 0.14);
+      color: #ede9fe;
+      transition: all 0.2s ease;
+    }
+
+    .wish-chip:hover {
+      border-color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.28);
+    }
+
+    .wish-chip.active {
+      background: linear-gradient(135deg, #c084fc, #7c3aed);
+      border-color: #f3e8ff;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      background: rgba(15, 7, 30, 0.65);
+      color: #f5f3ff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .wish-input::placeholder { color: rgba(216, 180, 254, 0.55); }
+    .wish-input:focus { border-color: #c084fc; }
+
+    .release-btn {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .release-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(168, 85, 247, 0.55);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="lantern-card">
+    <div class="lantern-eyebrow">Month Six & Beyond</div>
+    <h2 class="lantern-title">Release a Wish Lantern</h2>
+    <p class="lantern-sub">
+      Pick a wish for us—or write your own—and send it up before your day starts.
+    </p>
+
+    <div class="sky-stage" id="skyStage">
+      <div class="stars"></div>
+
+      <div class="preview-lantern">
+        <svg width="58" height="72" viewBox="0 0 64 80" fill="none">
+          <defs>
+            <linearGradient id="lGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="55%" stop-color="#f3e8ff" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+          </defs>
+          <path d="M18 14 L46 14 L52 22 L12 22 Z" fill="#4c1d95" stroke="#e9d5ff" stroke-width="1.4" />
+          <path d="M12 22 L52 22 L45 62 L19 62 Z" fill="url(#lGrad)" stroke="#ffffff" stroke-width="1.4" />
+          <ellipse cx="32" cy="48" rx="7" ry="10" fill="#fffbeb" opacity="0.92" />
+          <rect x="20" y="62" width="24" height="4" rx="1" fill="#4c1d95" stroke="#e9d5ff" stroke-width="1" />
+          <line x1="32" y1="66" x2="32" y2="76" stroke="#fde68a" stroke-width="1.5" />
+        </svg>
+        <span class="wish-tag" id="previewWishTag">Wish: For the day we finally stop missing each other</span>
+      </div>
+
+      <div class="sky-status" id="skyStatus">
+        Tap a wish below and release a lantern for Estelle 🌷
+      </div>
+    </div>
+
+    <div class="chips" id="wishChips">
+      <button type="button" class="wish-chip active" data-wish="For the day we finally stop missing each other">For the day we finally stop missing each other</button>
+      <button type="button" class="wish-chip" data-wish="That you always know I’m staying">That you always know I’m staying</button>
+      <button type="button" class="wish-chip" data-wish="Waking up together without hanging up">Waking up together without hanging up</button>
+      <button type="button" class="wish-chip" data-wish="That you always feel safe with me">That you always feel safe with me</button>
+    </div>
+
+    <div class="wish-form">
+      <input
+        type="text"
+        id="customWishInput"
+        class="wish-input"
+        maxlength="60"
+        placeholder="Or write your own wish for us..."
+      />
+      <button type="button" id="releaseBtn" class="release-btn">
+        Release Lantern ✨
+      </button>
+    </div>
+  </section>
+
+  <script>
+    const chips = document.querySelectorAll('.wish-chip');
+    const customInput = document.getElementById('customWishInput');
+    const previewTag = document.getElementById('previewWishTag');
+    const skyStage = document.getElementById('skyStage');
+    const skyStatus = document.getElementById('skyStatus');
+    const releaseBtn = document.getElementById('releaseBtn');
+
+    let selectedWish = 'For the day we finally stop missing each other';
+
+    function updatePreview(text) {
+      selectedWish = text;
+      previewTag.textContent = `Wish: ${text}`;
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        customInput.value = '';
+        updatePreview(chip.dataset.wish);
+      });
+    });
+
+    customInput.addEventListener('input', () => {
+      const typed = customInput.value.trim();
+      if (typed) updatePreview(typed);
+    });
+
+    releaseBtn.addEventListener('click', () => {
+      const wishText = customInput.value.trim() || selectedWish;
+      updatePreview(wishText);
+
+      const lantern = document.createElement('div');
+      lantern.className = 'launched-lantern';
+      lantern.style.left = `${16 + Math.random() * 68}%`;
+      lantern.innerHTML = `
+        <svg width="42" height="54" viewBox="0 0 64 80" fill="none" style="filter: drop-shadow(0 0 12px rgba(253,230,138,0.8));">
+          <path d="M18 14 L46 14 L52 22 L12 22 Z" fill="#4c1d95" stroke="#e9d5ff" stroke-width="1.4" />
+          <path d="M12 22 L52 22 L45 62 L19 62 Z" fill="#fde68a" stroke="#ffffff" stroke-width="1.4" />
+          <ellipse cx="32" cy="48" rx="7" ry="10" fill="#fffbeb" />
+        </svg>
+        <span class="wish-tag" style="font-size: 0.7rem; white-space: nowrap;">${wishText}</span>
+      `;
+      skyStage.appendChild(lantern);
+      setTimeout(() => lantern.remove(), 5500);
+
+      skyStatus.textContent = `Sent “${wishText}” up into the sky for Estelle 💜`;
+    });
+  </script>
+</body>
+</html>
